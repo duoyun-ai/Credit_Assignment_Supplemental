@@ -1,0 +1,44 @@
+# Verification log, Sections III-F and IV-D (6 Dec 2026)
+ 
+# 1. Independent recomputation
+ 
+The per-trial edit distances were recomputed with code written separately from the analysis script (a different edit-distance implementation and a different loader). All 16 session values of PER_raw, PER_LP, Δ, share removed and WER agreed with the analysis script's output to within 5 × 10⁻⁷, with the same trial counts per session.
+ 
+# 2. Agreement with the data release
+ 
+- PER_raw and WER for all 16 sessions match, to two decimals, the values printed by the release's own notebook (`verification/official_notebook_comparison.csv`).
+- WER on day 25 (50 words) is 0.44% and on day 27 (125,000 words) 9.84%; Card et al. (2024) report 99.6% and 90.2% word accuracy for these days (PubMed abstract, doi: 10.1056/NEJMoa2314132).
+- The stored raw phoneme output equals the release's argmax decoding of the stored logits in all 1,718 trials. The paper's term "greedy" is therefore accurate.
+- The release's README says the file holds "the online Copy Task results required for generating Figure 2", and that the speaking strategy for each block is intentionally not listed. These statements support "released to reproduce Fig. 2 of [3]" and "mixes vocalized and silent blocks without labels [17]".
+ 
+# 3. Stability of the random parts
+ 
+- Bootstrap CIs re-drawn with a different seed moved by at most 0.5 percentage points; the CIs quoted in the text (day 34: 36.4 -- 58.0%; day 95: 86.0 -- 100%) moved by at most 0.3.
+- Permutation p-values: 10,000 permutations left the third decimal unstable. With 2,000,000 permutations under an independent seed, three text values differed in the third decimal. The code now uses 1,000,000 permutations. The values in the text are from this run.
+ 
+| Test | Version 1 (10,000) | 2,000,000, other seed | Version 2 (1,000,000, seed 0), in text |
+|---|---|---|---|
+| share vs day | 0.0034 | 0.00340 | 0.00336 → 0.003 |
+| PER_raw vs day | 0.0004 | 0.00073 | 0.00073 → < 0.001 |
+| share vs PER_raw | 0.0017 | 0.00204 | 0.00205 → 0.002 |
+| Δ vs day | 0.0342 | 0.03671 | 0.03655 → 0.037 (was 0.034) |
+| sentence length vs day | 0.1243 | 0.12393 | 0.12387 → 0.12 |
+| share vs day, SIL removed | 0.0070 | 0.00664 | 0.00656 → 0.007 |
+| share vs day, without day 27 | 0.0123 | 0.01265 | 0.01263 → 0.013 (was 0.012) |
+| share vs day, days ≤ 95 | 0.0105 | 0.00950 | 0.00981 → 0.010 (was 0.011) |
+ 
+A possible floating-point problem in counting ties was tested and ruled out: adding a tolerance to the version-1 comparison changed no p-value. The differences come from Monte Carlo error alone.
+ 
+# 4. Wording changes made after the check
+ 
+1. "In the 14 sessions with the 125,000-word vocabulary" → "In the released outputs, the 125,000-word vocabulary was used in 14 sessions". The participant used that vocabulary in many more sessions (neural data up to day 636); only 14 have released outputs.
+2. "a gap of more than four months" → "a gap of more than four months in the released outputs". Copy-task neural recordings exist for 11 days within the gap (days 97–165), but no decoder outputs were released for them; there are no copy-task recordings from days 166–222.
+3. The share removed is a net share: the prior added errors in 89 of 1,628 trials. "net" was added in III-F, IV-D and the Fig. 2 caption.
+4. The duplicated range "(range 47.3–94.2%) … from 47.3% … to 94.2%" was replaced by "lowest on day 34 … highest on day 95".
+5. "a larger fraction of those that remained" (ambiguous: it could mean errors left after the prior) → "a larger fraction of the raw errors"; "fewer errors in absolute terms" → "fewer errors per cued phoneme", since Δ is a rate.
+6. Sentence length: "Mean sentence length did not change significantly" → "Mean cued-sentence length showed no significant trend", with the note that the last two sessions had longer sentences (30.0 and 32.3 vs 24.7–27.9 phonemes). The day-≤95 analysis covers this.
+7. 50-word sessions: the error counts (13 of 15, 15 of 15) and raw PER (1.7%, 2.1%) were added. Without them, 86.7% and 100% look larger than they are.
+8. III-F check sentence: "matched the published values (0.44% and 9.84%, against 0.44% and 9.8% in [3])" was inaccurate: [3] reports 99.6% and 90.2% accuracy, and 0.44% comes from the release's notebook [17]. Rewritten to cite each correctly, and extended to all 16 sessions.
+9. "Silence tokens were retained, as in [3]" → "as in the release's analysis code [17]": the notebook keeps them; the article itself does not say.
+10. V-C: "The prior removed most raw phoneme errors in every session" was false for day 34 (47.3%) → "in 13 of the 14 sessions".
+11. Terms: LM (language model) means the n-gram model and the LLM; the language prior means the vocabulary plus these LMs. Because the post-prior error rate follows the whole prior, it was renamed from PER_LM to PER_LP in the text, Fig. 2, the code and all tables; the definitions in the Abstract, Sections I, II-A and III-D were aligned the same way, and the language-prior box of Fig. 1 now lists the vocabulary. No number changed.

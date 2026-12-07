@@ -1,0 +1,32 @@
+statement,in_text,recomputed,source_file,status
+125k sessions,14,14,per_session.csv,match
+125k days,27–244,27–244,per_session.csv,match
+125k trials,"1,628","1,628",per_session.csv,match
+trials in file / sessions / days (III-F),"1,718 / 16 / 25–244","1,718 / 16 / 25–244",per_trial.csv,match
+argmax check (III-F),every trial,"every trial (1,718/1,718)",sensitivity.txt,match
+raw PER min,6.90%,6.90%,per_session.csv,match
+raw PER max,15.40%,15.40%,per_session.csv,match
+PER_LP min,0.50%,0.50%,per_session.csv,match
+PER_LP max,6.80%,6.80%,per_session.csv,match
+median share,73.50%,73.50%,per_session.csv / summary.txt,match
+pooled share,72.00%,72.00%,summary.txt,match
+"lowest share, day 34",47.30%,47.3% (day 34),per_session.csv,match
+CI day 34,36.4–58.0%,36.4–58.0%,per_session.csv,match
+"highest share, day 95",94.20%,94.2% (day 95),per_session.csv,match
+CI day 95,86.0–100%,86.0–100%,per_session.csv,match
+trials where prior added errors,"89 of 1,628","89 of 1,628",per_trial.csv,match
+share vs day,"ρ = 0.74, p = 0.003","ρ = 0.74, p = 0.003",sensitivity.txt,match
+PER_raw vs day,"ρ = −0.81, p < 0.001","ρ = −0.81, p < 0.001",sensitivity.txt,match
+share vs PER_raw,"ρ = −0.77, p = 0.002","ρ = −0.77, p = 0.002",sensitivity.txt,match
+Delta vs day,"ρ = −0.57, p = 0.037","ρ = −0.57, p = 0.037",sensitivity.txt,match
+"no-SIL median, range","73.9%, 51.1–94.2%","73.9%, 51.1–94.2%",per_session_nosil.csv,match
+no-SIL share vs day,"ρ = 0.70, p = 0.007","ρ = 0.70, p = 0.007",sensitivity.txt,match
+without day 27,"13 sessions; ρ = 0.68, p = 0.013","13 sessions; ρ = 0.68, p = 0.013",sensitivity.txt,match
+days <= 95,"12 sessions; ρ = 0.73, p = 0.010","12 sessions; ρ = 0.73, p = 0.010",sensitivity.txt,match
+sentence length vs day,"ρ = 0.43, p = 0.12","ρ = 0.43, p = 0.12",sensitivity.txt,match
+last two sessions' length,30.0 and 32.3,30.0 and 32.3,sensitivity.txt,match
+length up to day 95,24.7–27.9,24.7–27.9,sensitivity.txt,match
+"50-word sessions, trials",days 25 and 27; 90,days 25 and 27; 90,per_session.csv,match
+50-word raw PER,1.7% and 2.1%,1.7% and 2.1%,per_session.csv,match
+50-word errors removed,"13 of 15 and 15 of 15 (86.7%, 100%)","13 of 15 and 15 of 15 (86.7%, 100%)",sensitivity.txt,match
+WER days 25 and 27 (III-F),0.44% and 9.84%,0.44% and 9.84%,per_session.csv,match
