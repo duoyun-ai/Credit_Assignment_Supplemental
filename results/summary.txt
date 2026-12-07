@@ -1,0 +1,15 @@
+# Vocabulary 50 words 
+N sessions = 2, days 25-27 (span 2 days), trials = 90
+Median share of raw phoneme errors removed by the prior, across sessions = 93.3%
+Share removed with errors pooled over all trials = 93.3%
+Range across sessions = 86.7%-100.0%
+Trend of share removed vs day: Spearman rho = nan, permutation p = nan -> too few sessions to test
+Trend of PER_raw vs day:       Spearman rho = nan, permutation p = nan -> too few sessions to test
+
+#Vocabulary 125,000 words
+N sessions = 14, days 27-244 (span 217 days), trials = 1628
+Median share of raw phoneme errors removed by the prior, across sessions = 73.5%
+Share removed with errors pooled over all trials = 72.0%
+Range across sessions = 47.3%-94.2%
+Trend of share removed vs day: Spearman rho = 0.74, permutation p = 0.00336 -> increasing
+Trend of PER_raw vs day:       Spearman rho = -0.81, permutation p = 0.000729 -> declining
