@@ -1,7 +1,7 @@
-# Accuracy_Gains_Supplemental
+# Credit_Assignment_Supplemental
 # RQ3: language-prior contribution in public T15 copy-task data
 
-Analysis code and results for Sections III-F and IV-D and Fig. 2 of <What Drives Accuracy Gains in Speech Brain–Computer Interfaces? A Scoping Review of User, Decoder, and Language Prior Contributions> (ICMI 2027 submission).
+Analysis code and results for Sections III-F and IV-D and Fig. 2 of <Credit Assignment in Speech Brain–Computer Interfaces: A Scoping Review of User, Decoder, and Language-Prior Contributions to Accuracy> (ICMI 2027 submission).
 
 Version 2, 6 December 2026. Each number in Sections III-F and IV-D has been checked against these outputs; see `verification/number_check.csv`.
 
